@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>Multi Counter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@media (max-width: 768px) {
+    .counter-box {
+        flex-direction: column;
+        width: 95% !important;
+        height: auto !important;
+    }
+    .title, .middle, .arrow-section {
+        width: 100%;
+        flex: none !important;
+    }
+    .middle input[type="text"] {
+        font-size: 48px !important;
+        width: 80% !important;
+    }
+    .middle button {
+        font-size: 18px !important;
+        padding: 10px 20px !important;
+    }
+    .arrow-button {
+        font-size: 24px !important;
+        padding: 20px 0 !important;
+    }
+}
+        body {
+            font-family: sans-serif;
+            background: #e0ecf1;
+            padding: 20px;
+        }
+        .counter-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .counter-box {
+            display: flex;
+            width: 48%; min-width: 300px;
+            height: 300px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .title {
+            background: #f0f4f7;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #333;
+        }
+        .middle {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .middle input[type="text"] {
+            font-size: 64px;
+            font-weight: bold;
+            width: 100px;
+            text-align: center;
+            border: none;
+            outline: none;
+        }
+        .middle button {
+            font-size: 20px;
+            padding: 10px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        .middle .buttons {
+            display: flex;
+        }
+        .arrow-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .arrow-button {
+            flex: 1;
+            font-size: 28px;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .arrow-up {
+            background-color: #d32f2f;
+        }
+        .arrow-down {
+            background-color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="counter-container" id="counterContainer"></div>
+
+    <script>
+        function createCounter() {
+            const container = document.createElement('div');
+            container.className = 'counter-box';
+
+            const title = document.createElement('div');
+            title.className = 'title';
+            const titleInput = document.createElement('input');
+            titleInput.placeholder = '타이틀 입력 가능';
+            titleInput.style.border = 'none';
+            titleInput.style.textAlign = 'center';
+            titleInput.style.fontSize = '24px';
+            titleInput.style.width = '90%';
+            title.appendChild(titleInput);
+            title.onclick = (e) => {
+                if (e.target.tagName === 'INPUT') return;
+                numberInput.value = parseInt(numberInput.value || 0) + 1;
+            };
+
+
+            const middle = document.createElement('div');
+            middle.className = 'middle';
+
+            const numberInput = document.createElement('input');
+            numberInput.type = 'text';
+            numberInput.value = '0';
+            numberInput.readOnly = false;
+            middle.appendChild(numberInput);
+
+            const buttons = document.createElement('div');
+            buttons.className = 'buttons';
+
+            const resetBtn = document.createElement('button');
+            resetBtn.textContent = '초기화';
+            resetBtn.onclick = () => numberInput.value = 0;
+
+            const copyBtn = document.createElement('button');
+            copyBtn.textContent = '복사';
+            copyBtn.onclick = () => {
+                navigator.clipboard.writeText(numberInput.value);
+            };
+
+            buttons.appendChild(resetBtn);
+            buttons.appendChild(copyBtn);
+            middle.appendChild(buttons);
+
+            const arrows = document.createElement('div');
+            arrows.className = 'arrow-section';
+
+            const upBtn = document.createElement('button');
+            upBtn.textContent = '↑';
+            upBtn.className = 'arrow-button arrow-up';
+            upBtn.onclick = () => numberInput.value = parseInt(numberInput.value || 0) + 1;
+
+            const downBtn = document.createElement('button');
+            downBtn.textContent = '↓';
+            downBtn.className = 'arrow-button arrow-down';
+            downBtn.onclick = () => numberInput.value = parseInt(numberInput.value || 0) - 1;
+
+            arrows.appendChild(upBtn);
+            arrows.appendChild(downBtn);
+
+            container.appendChild(title);
+            container.appendChild(middle);
+            container.appendChild(arrows);
+
+            return container;
+        }
+
+        const counterContainer = document.getElementById('counterContainer');
+        for (let i = 0; i < 3; i++) {
+            counterContainer.appendChild(createCounter());
+        }
+        for (let i = 0; i < 3; i++) {
+            counterContainer.appendChild(createCounter());
+        }
+    </script>
+</body>
+</html>
